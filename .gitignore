@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Generated data & logs
+*.csv
+*.log
+*.gz
+data/
+
+# OS & IDE
+.DS_Store
+.vscode/
+.idea/
