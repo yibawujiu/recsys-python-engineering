@@ -78,7 +78,41 @@ user_cat_matrix = pd.pivot_table(
 
 ---
 
-## 四、完整可运行实战与避坑速记
+## 四、日志清洗与布尔掩码过滤高频操作
+
+在做聚合前，通常要先对宽表做一轮清洗过滤：
+
+```python
+valid_mask = (
+    merged["event_type"].isin(["click", "purchase"])  # 白名单事件
+    & merged["dwell_ms"].notna()                      # 非空校验
+    & (merged["dwell_ms"] >= 0)                       # 剔除负数脏数据
+)
+clean_logs = merged.loc[valid_mask].reset_index(drop=True)  # 复制并重排连续索引
+
+# 清洗保留率审计
+print(f"有效日志: {valid_mask.sum():,} / {len(merged):,} ({valid_mask.mean():.2%})")
+```
+
+> [!WARNING]
+> 1. 整列逻辑运算必须用 **`&` / `|` / `~`**（不能用 `and` / `or` / `not`）。
+> 2. 带比较符的条件（如 `(merged["dwell_ms"] >= 0)`）必须加括号，因为 `&` 优先级高于 `>=`。
+> 3. 过滤后务必 `.copy()` 或 `.reset_index(drop=True)`，防止后续改列触发 `SettingWithCopyWarning`。
+
+### 高频日志清洗 6 大延伸操作
+
+| 操作 | 作用 | 典型代码 |
+| :--- | :--- | :--- |
+| **`~` 取反过滤** | 排除爬虫/测试账号等黑名单 | `~df["user_id"].str.startswith("test_", na=False)` |
+| **`.between()`** | 更清爽的数值区间筛选 | `df["dwell_ms"].between(0, 3_600_000)` |
+| **`.clip()`** | **异常值截断**（不删正样本，仅封顶/保底） | `df["dwell_ms"].clip(lower=0, upper=300_000)` |
+| **`.drop_duplicates()`** | 防止弱网重试导致的重复上报 | `df.drop_duplicates(subset=["user_id", "item_id", "ts"], keep="first")` |
+| **`.fillna()`** | 缺失值填充（尽量不轻易 `dropna` 丢样本） | `df.fillna({"category": "unknown", "dwell_ms": 0})` |
+| **`.query()` / `np.where()`** | SQL 风格筛选 / 向量化 0-1 打标 | `df.query("dwell_ms >= 0")` / `np.where(df["dwell_ms"] >= 3000, 1, 0)` |
+
+---
+
+## 五、完整可运行实战与避坑速记
 
 完整代码见：[`03_pandas_log_analytics/interaction_aggregation.py`](../03_pandas_log_analytics/interaction_aggregation.py)
 
