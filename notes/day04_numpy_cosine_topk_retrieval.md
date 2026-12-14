@@ -77,4 +77,4 @@ top_scores = np.take_along_axis(part_scores, order, axis=1)        # (1000, 20)
 - `np.take_along_axis`：https://numpy.org/doc/stable/reference/generated/numpy.take_along_axis.html
 
 ---
-上一篇：[Day 3：NumPy 核心——内存布局、切片视图、广播机制与轴向聚合](day03_numpy_memory_broadcasting_axis.md)
+上一篇：[Day 3：NumPy 核心——内存布局、切片视图、广播机制与轴向聚合](day03_numpy_memory_broadcasting_axis.md) | 下一篇：[Day 5：Pandas 交互表聚合（merge/groupby/agg/pivot_table）](day05_pandas_merge_groupby_pivot.md)

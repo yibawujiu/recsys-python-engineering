@@ -8,18 +8,21 @@
 recsys-python-engineering/
 ├── README.md
 ├── .gitignore
-├── notes/                                         # 系统化学习笔记（Day 1 ~ Day 4）
+├── notes/                                         # 系统化学习笔记（Day 1 ~ Day 5）
 │   ├── day01_comprehensions_and_generators.md     # 列表/字典推导式与生成器 yield 流式日志
 │   ├── day02_collections_functools_typing.md      # collections、functools、类型注解与百万行 CSV
 │   ├── day03_numpy_memory_broadcasting_axis.md    # ndarray 内存布局、切片视图、广播与轴向聚合
-│   └── day04_numpy_cosine_topk_retrieval.md       # 双塔余弦相似度矩阵与 Top-K 检索
+│   ├── day04_numpy_cosine_topk_retrieval.md       # 双塔余弦相似度矩阵与 Top-K 检索
+│   └── day05_pandas_merge_groupby_pivot.md        # Pandas merge/groupby/agg/pivot_table 交互表聚合
 ├── 01_streaming_log_pipeline/                     # 模块一：流式日志管道与百万行 CSV 统计
 │   ├── log_pipeline_demo.py                       # 生成器管道流式解析日志（支持 .log / .gz）
 │   ├── make_data.py                               # 百万行点击日志 CSV 测试数据生成器
 │   └── find_vip.py                                # 流式统计高活用户（带耗时与峰值内存监控）
-└── 02_numpy_vector_retrieval/                     # 模块二：NumPy 向量化与双塔相似度检索
-    ├── stable_softmax.py                          # 数值稳定 Softmax & LogSumExp 验证
-    └── cosine_topk_retrieval.py                   # 1000×10000 批量余弦相似度 & argpartition Top-20 检索
+├── 02_numpy_vector_retrieval/                     # 模块二：NumPy 向量化与双塔相似度检索
+│   ├── stable_softmax.py                          # 数值稳定 Softmax & LogSumExp 验证
+│   └── cosine_topk_retrieval.py                   # 1000×10000 批量余弦相似度 & argpartition Top-20 检索
+└── 03_pandas_log_analytics/                       # 模块三：Pandas 用户行为日志清洗与滑窗统计
+    └── interaction_aggregation.py                 # merge / groupby / agg / transform / pivot_table 实战
 ```
 
 ## 🗓️ 学习路线与核心内容
@@ -30,10 +33,11 @@ recsys-python-engineering/
 | **Day 2** | 标准库高效聚合与类型注解 | `Counter`、`defaultdict`、`@lru_cache`、`partial`、`@wraps`、Python 3.10+ 类型注解 | [`make_data.py`](01_streaming_log_pipeline/make_data.py) / [`find_vip.py`](01_streaming_log_pipeline/find_vip.py) | [Day 2 笔记](notes/day02_collections_functools_typing.md) |
 | **Day 3** | NumPy 核心机制与数值稳定 | `ndarray` 内存布局与 `strides`、View vs Copy、Broadcasting、`axis` + `keepdims`、数值稳定 Softmax | [`stable_softmax.py`](02_numpy_vector_retrieval/stable_softmax.py) | [Day 3 笔记](notes/day03_numpy_memory_broadcasting_axis.md) |
 | **Day 4** | 双塔召回向量检索实战 | 无 `for` 循环批量余弦相似度、`argpartition` 线性 Top-K、`take_along_axis`、分批防 OOM | [`cosine_topk_retrieval.py`](02_numpy_vector_retrieval/cosine_topk_retrieval.py) | [Day 4 笔记](notes/day04_numpy_cosine_topk_retrieval.md) |
+| **Day 5** | Pandas 交互表聚合（1/3） | `merge(validate="m:1")`、`groupby` 命名 `agg`、`transform`、`pivot_table` 交互矩阵 | [`interaction_aggregation.py`](03_pandas_log_analytics/interaction_aggregation.py) | [Day 5 笔记](notes/day05_pandas_merge_groupby_pivot.md) |
 
 ## 🚀 快速运行
 
-环境要求：Python 3.10+、`numpy`
+环境要求：Python 3.10+、`numpy`、`pandas`
 
 ```bash
 # 1. 运行 Day 1 流式日志管道示例
@@ -48,4 +52,7 @@ python3 02_numpy_vector_retrieval/stable_softmax.py
 
 # 4. 运行 Day 4 双塔召回 1000×10000 Top-20 检索与性能对比
 python3 02_numpy_vector_retrieval/cosine_topk_retrieval.py
+
+# 5. 运行 Day 5 Pandas 用户-物品交互表聚合实战
+python3 03_pandas_log_analytics/interaction_aggregation.py
 ```
