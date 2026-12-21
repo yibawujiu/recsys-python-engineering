@@ -8,12 +8,13 @@
 recsys-python-engineering/
 ├── README.md
 ├── .gitignore
-├── notes/                                         # 系统化学习笔记（Day 1 ~ Day 5）
+├── notes/                                         # 系统化学习笔记（Day 1 ~ Day 6）
 │   ├── day01_comprehensions_and_generators.md     # 列表/字典推导式与生成器 yield 流式日志
 │   ├── day02_collections_functools_typing.md      # collections、functools、类型注解与百万行 CSV
 │   ├── day03_numpy_memory_broadcasting_axis.md    # ndarray 内存布局、切片视图、广播与轴向聚合
 │   ├── day04_numpy_cosine_topk_retrieval.md       # 双塔余弦相似度矩阵与 Top-K 检索
-│   └── day05_pandas_merge_groupby_pivot.md        # Pandas merge/groupby/agg/pivot_table 交互表聚合
+│   ├── day05_pandas_merge_groupby_pivot.md        # Pandas merge/groupby/agg/pivot_table 交互表聚合
+│   └── day06_pandas_time_window_features.md       # Pandas 时间滑窗：1d/7d/30d CTR 与品类偏好特征
 ├── 01_streaming_log_pipeline/                     # 模块一：流式日志管道与百万行 CSV 统计
 │   ├── log_pipeline_demo.py                       # 生成器管道流式解析日志（支持 .log / .gz）
 │   ├── make_data.py                               # 百万行点击日志 CSV 测试数据生成器
@@ -22,7 +23,8 @@ recsys-python-engineering/
 │   ├── stable_softmax.py                          # 数值稳定 Softmax & LogSumExp 验证
 │   └── cosine_topk_retrieval.py                   # 1000×10000 批量余弦相似度 & argpartition Top-20 检索
 └── 03_pandas_log_analytics/                       # 模块三：Pandas 用户行为日志清洗与滑窗统计
-    └── interaction_aggregation.py                 # merge / groupby / agg / transform / pivot_table 实战
+    ├── interaction_aggregation.py                 # merge / groupby / agg / transform / pivot_table 实战
+    └── time_window_features.py                    # 1d/7d/30d 防穿越时间滑窗 CTR & 品类偏好特征
 ```
 
 ## 🗓️ 学习路线与核心内容
@@ -34,6 +36,7 @@ recsys-python-engineering/
 | **Day 3** | NumPy 核心机制与数值稳定 | `ndarray` 内存布局与 `strides`、View vs Copy、Broadcasting、`axis` + `keepdims`、数值稳定 Softmax | [`stable_softmax.py`](02_numpy_vector_retrieval/stable_softmax.py) | [Day 3 笔记](notes/day03_numpy_memory_broadcasting_axis.md) |
 | **Day 4** | 双塔召回向量检索实战 | 无 `for` 循环批量余弦相似度、`argpartition` 线性 Top-K、`take_along_axis`、分批防 OOM | [`cosine_topk_retrieval.py`](02_numpy_vector_retrieval/cosine_topk_retrieval.py) | [Day 4 笔记](notes/day04_numpy_cosine_topk_retrieval.md) |
 | **Day 5** | Pandas 交互表聚合（1/3） | `merge(validate="m:1")`、`groupby` 命名 `agg`、`transform`、`pivot_table` 交互矩阵 | [`interaction_aggregation.py`](03_pandas_log_analytics/interaction_aggregation.py) | [Day 5 笔记](notes/day05_pandas_merge_groupby_pivot.md) |
+| **Day 6** | Pandas 时间滑窗特征（2/3） | `rolling(closed="left")` 防穿越、贝叶斯平滑 CTR、1d/7d/30d 品类偏好与防错位三步曲 | [`time_window_features.py`](03_pandas_log_analytics/time_window_features.py) | [Day 6 笔记](notes/day06_pandas_time_window_features.md) |
 
 ## 🚀 快速运行
 
@@ -55,4 +58,7 @@ python3 02_numpy_vector_retrieval/cosine_topk_retrieval.py
 
 # 5. 运行 Day 5 Pandas 用户-物品交互表聚合实战
 python3 03_pandas_log_analytics/interaction_aggregation.py
+
+# 6. 运行 Day 6 Pandas 防穿越时间滑窗特征实战
+python3 03_pandas_log_analytics/time_window_features.py
 ```

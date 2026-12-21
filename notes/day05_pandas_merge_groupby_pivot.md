@@ -124,4 +124,4 @@ print(f"有效日志: {valid_mask.sum():,} / {len(merged):,} ({valid_mask.mean()
 > 4. 高基数列慎用 `pivot_table`，列数过大时改用稀疏矩阵。
 
 ---
-上一篇：[Day 4：NumPy 向量化矩阵运算与双塔余弦相似度 Top-K 检索实战](day04_numpy_cosine_topk_retrieval.md)
+上一篇：[Day 4：NumPy 向量化矩阵运算与双塔余弦相似度 Top-K 检索实战](day04_numpy_cosine_topk_retrieval.md) | 下一篇：[Day 6：Pandas 时间滑窗（1d/7d/30d CTR 与品类偏好特征）](day06_pandas_time_window_features.md)
