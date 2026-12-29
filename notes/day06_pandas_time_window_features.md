@@ -62,4 +62,4 @@ df["uc_clk_7d"] = roll_cat.sum().fillna(0).to_numpy()
 [`03_pandas_log_analytics/time_window_features.py`](../03_pandas_log_analytics/time_window_features.py)
 
 ---
-上一篇：[Day 5：Pandas 交互表聚合（merge/groupby/agg/pivot_table）](day05_pandas_merge_groupby_pivot.md)
+上一篇：[Day 5：Pandas 交互表聚合（merge/groupby/agg/pivot_table）](day05_pandas_merge_groupby_pivot.md) | 下一篇：[Day 7：Pandas 收尾验收（缺失值填充、低频 ID 截断、内存压缩与 15 维宽表）](day07_pandas_missing_oov_memory_15d.md)
