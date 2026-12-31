@@ -55,4 +55,4 @@ def truncate_rare_ids(series: pd.Series, min_count: int = 5, unk: str = "<UNK>")
 完整 10 万行端到端验收脚本见：[`03_pandas_log_analytics/ecommerce_15d_features.py`](../03_pandas_log_analytics/ecommerce_15d_features.py)
 
 ---
-上一篇：[Day 6：Pandas 时间滑窗（1d/7d/30d CTR 与品类偏好特征）](day06_pandas_time_window_features.md)
+上一篇：[Day 6：Pandas 时间滑窗（1d/7d/30d CTR 与品类偏好特征）](day06_pandas_time_window_features.md) | 下一篇：[Day 8：SQL 多表 Join 数据倾斜与聚合去重技巧](day08_sql_join_skew_and_dedup.md)
