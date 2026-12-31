@@ -33,4 +33,4 @@
 完整可运行演练脚本见：[`04_sql_analytics/join_skew_and_dedup_demo.py`](../04_sql_analytics/join_skew_and_dedup_demo.py)
 
 ---
-上一篇：[Day 7：Pandas 收尾验收（缺失值填充、低频 ID 截断、内存压缩与 15 维宽表）](day07_pandas_missing_oov_memory_15d.md)
+上一篇：[Day 7：Pandas 收尾验收（缺失值填充、低频 ID 截断、内存压缩与 15 维宽表）](day07_pandas_missing_oov_memory_15d.md) | 下一篇：[Day 9：SQL 6 大必考窗口函数](day09_sql_window_functions.md)
