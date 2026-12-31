@@ -8,7 +8,7 @@
 recsys-python-engineering/
 ├── README.md
 ├── .gitignore
-├── notes/                                         # 系统化学习笔记（Day 1 ~ Day 9）
+├── notes/                                         # 系统化学习笔记（Day 1 ~ Day 10）
 │   ├── day01_comprehensions_and_generators.md     # 列表/字典推导式与生成器 yield 流式日志
 │   ├── day02_collections_functools_typing.md      # collections、functools、类型注解与百万行 CSV
 │   ├── day03_numpy_memory_broadcasting_axis.md    # ndarray 内存布局、切片视图、广播与轴向聚合
@@ -17,7 +17,8 @@ recsys-python-engineering/
 │   ├── day06_pandas_time_window_features.md       # Pandas 时间滑窗：1d/7d/30d CTR 与品类偏好特征
 │   ├── day07_pandas_missing_oov_memory_15d.md     # 缺失值填充、低频 ID 截断、内存压缩与 15 维特征宽表
 │   ├── day08_sql_join_skew_and_dedup.md           # SQL 多表 Join 数据倾斜与聚合去重技巧
-│   └── day09_sql_window_functions.md              # SQL 6 大必考窗口函数（ROW_NUMBER/RANK/LAG/LEAD/SUM OVER）
+│   ├── day09_sql_window_functions.md              # SQL 6 大必考窗口函数（ROW_NUMBER/RANK/LAG/LEAD/SUM OVER）
+│   └── day10_sql_classic_three_problems.md        # SQL 收尾验收：大厂三大母题 + Session 切分 + 10 题清单
 ├── 01_streaming_log_pipeline/                     # 模块一：流式日志管道与百万行 CSV 统计
 │   ├── log_pipeline_demo.py                       # 生成器管道流式解析日志（支持 .log / .gz）
 │   ├── make_data.py                               # 百万行点击日志 CSV 测试数据生成器
@@ -31,7 +32,8 @@ recsys-python-engineering/
 │   └── ecommerce_15d_features.py                  # 收尾验收：10 万行电商样本 15 维特征宽表与内存压缩
 └── 04_sql_analytics/                              # 模块四：SQL 核心查询与搜广推必考窗口函数
     ├── join_skew_and_dedup_demo.py                # SQLite 演练：防笛卡尔积 Join、两阶段去重与单遍漏斗
-    └── window_functions_demo.py                   # SQLite 演练：6 大必考窗口函数与防穿越滑窗
+    ├── window_functions_demo.py                   # SQLite 演练：6 大必考窗口函数与防穿越滑窗
+    └── classic_three_problems.py                  # 收尾验收：留存率、最大连续活跃天数、点击序列拼接与 Session 切分
 ```
 
 ## 🗓️ 学习路线与核心内容
@@ -47,6 +49,7 @@ recsys-python-engineering/
 | **Day 7** | Pandas 收尾验收（3/3） | 缺失值分治填充、低频 ID 截断 (`<UNK>`)、内存压缩、15 维电商特征宽表 | [`ecommerce_15d_features.py`](03_pandas_log_analytics/ecommerce_15d_features.py) | [Day 7 笔记](notes/day07_pandas_missing_oov_memory_15d.md) |
 | **Day 8** | SQL Join 倾斜与去重（1/3） | Join 数据倾斜四板斧、两阶段 `GROUP BY`、`CASE WHEN` 漏斗、`ROW_NUMBER()` 去重 | [`join_skew_and_dedup_demo.py`](04_sql_analytics/join_skew_and_dedup_demo.py) | [Day 8 笔记](notes/day08_sql_join_skew_and_dedup.md) |
 | **Day 9** | SQL 必考窗口函数（2/3） | `ROW_NUMBER` / `RANK` / `DENSE_RANK`、`LAG` / `LEAD`、`SUM OVER` 与 `ROWS` 防穿越滑窗 | [`window_functions_demo.py`](04_sql_analytics/window_functions_demo.py) | [Day 9 笔记](notes/day09_sql_window_functions.md) |
+| **Day 10** | SQL 收尾验收（3/3） | 大厂三大母题（留存率 / 最大连续活跃天数 / 点击序列保序拼接）+ Session 切分 + 10 题清单 | [`classic_three_problems.py`](04_sql_analytics/classic_three_problems.py) | [Day 10 笔记](notes/day10_sql_classic_three_problems.md) |
 
 ## 🚀 快速运行
 
@@ -80,4 +83,7 @@ python3 04_sql_analytics/join_skew_and_dedup_demo.py
 
 # 9. 运行 Day 9 SQL 6 大必考窗口函数演练（内置 sqlite3，零依赖）
 python3 04_sql_analytics/window_functions_demo.py
+
+# 10. 运行 Day 10 SQL 收尾验收：大厂三大母题 + Session 切分（内置 sqlite3，零依赖）
+python3 04_sql_analytics/classic_three_problems.py
 ```

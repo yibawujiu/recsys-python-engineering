@@ -35,4 +35,4 @@
 完整演练脚本见：[`04_sql_analytics/window_functions_demo.py`](../04_sql_analytics/window_functions_demo.py)
 
 ---
-上一篇：[Day 8：SQL 多表 Join 数据倾斜与聚合去重技巧](day08_sql_join_skew_and_dedup.md)
+上一篇：[Day 8：SQL 多表 Join 数据倾斜与聚合去重技巧](day08_sql_join_skew_and_dedup.md) | 下一篇：[Day 10：SQL 收尾验收（大厂三大母题 + 10 题清单）](day10_sql_classic_three_problems.md)
